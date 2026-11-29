@@ -342,12 +342,13 @@ internal sealed partial class MainWindow : Window
     private void UpdateCountdown(TimeSpan[] remaining)
     {
         if (remaining.Length == 0)
-        {
             countdown.Text = "Scheduled cycling stopped";
-            return;
+        else
+        {
+            var rounded = TimeSpan.FromSeconds(Math.Ceiling(remaining.Min().TotalSeconds));
+            countdown.Text = $"Next cycle in {(long)rounded.TotalHours:00}:{rounded.Minutes:00}:{rounded.Seconds:00}";
         }
-        var rounded = TimeSpan.FromSeconds(Math.Ceiling(remaining.Min().TotalSeconds));
-        countdown.Text = $"Next cycle in {(long)rounded.TotalHours:00}:{rounded.Minutes:00}:{rounded.Seconds:00}";
+        tray.Text = $"{Title}\n{countdown.Text}";
     }
 
     private bool Eligible(string path) => byPath.ContainsKey(path) && settings.Eligible(path) && File.Exists(path);

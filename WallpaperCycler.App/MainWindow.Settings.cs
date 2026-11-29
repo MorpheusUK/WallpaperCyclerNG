@@ -235,6 +235,17 @@ internal sealed partial class MainWindow
         AddTab("Scheduling", startCycling, atSignIn, oncePerDay, intervalEnabled, schedule, amount, unit, times, sequence,
             switchCategories, timers);
         AddTab("Interface", theme, font, expandTree, notify, sound, soundRow, browseSound, soundFile, soundPreviewStatus);
+        var website = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        website.Inlines.Add(new Microsoft.UI.Xaml.Documents.Run { Text = "Website: " });
+        var websiteLink = new Microsoft.UI.Xaml.Documents.Hyperlink
+        {
+            NavigateUri = new Uri("https://github.com/MorpheusUK/WallpaperCyclerNG")
+        };
+        websiteLink.Inlines.Add(new Microsoft.UI.Xaml.Documents.Run
+        {
+            Text = "https://github.com/MorpheusUK/WallpaperCyclerNG"
+        });
+        website.Inlines.Add(websiteLink);
         var statistics = new TextBlock { TextWrapping = TextWrapping.Wrap };
         var version = typeof(App).Assembly.GetName().Version?.ToString(3);
         AddTab("About",
@@ -250,6 +261,7 @@ internal sealed partial class MainWindow
             },
             new TextBlock { Text = $"Version {version}" },
             new TextBlock { Text = "© 2026 MorpheusUK. All Rights Reserved.", TextWrapping = TextWrapping.Wrap },
+            website,
             new TextBlock { Text = "Licensed under GNU GPL version 3. See LICENSE.txt.", TextWrapping = TextWrapping.Wrap },
             statistics);
         tabs.SelectionChanged += (_, _) =>

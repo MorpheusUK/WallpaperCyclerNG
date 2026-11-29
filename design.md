@@ -50,3 +50,5 @@ The installer minimum is Windows build 19045 (Windows 10 22H2), while the applic
 Folder-change notifications are enabled through Settings → General → Show notifications for monitored folder changes. Clicking one opens the complete batch while it remains available in the running app. Supported file extensions are `.jpg`, `.jpeg`, `.png`, `.bmp`, `.gif`, `.tif` and `.tiff`. The About tab reports wallpaper, folder, category and exclusion counts. The runtime-generated wallpaper bitmaps are stored beneath `%LOCALAPPDATA%\WallpaperCyclerNG\Rendered`; local preferences and library state use `settings.json` in the parent directory.
 
 On startup, after the initial library scan and any logon cycle, the current wallpaper is selected and scrolled into view using the same action as Highlight current wallpaper. Later folder scans preserve the user's selection.
+
+The tray tooltip shows the app name and the same countdown as the status bar, or Scheduled cycling stopped when no timer is running. For independent monitor timers it shows the earliest upcoming cycle. The tooltip updates on the existing scheduler tick.

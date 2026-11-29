@@ -63,7 +63,7 @@ The standard installer uses shared prerequisites:
 - .NET 9 Desktop Runtime, x64.
 - Windows App Runtime 1.8, x64, meeting the version checked by setup.
 
-Run `WallpaperCyclerNG-1.0.0-x64-SharedRuntime-Setup.exe` from the distribution you downloaded. Setup installs for the current user and reuses installed prerequisites. If one is missing, setup offers the relevant Microsoft download page; install it and run setup again.
+Run `WallpaperCyclerNG-1.0.1-x64-SharedRuntime-Setup.exe` from the distribution you downloaded. Setup installs for the current user and reuses installed prerequisites. If one is missing, setup offers the relevant Microsoft download page; install it and run setup again.
 
 You do not need the .NET SDK or Inno Setup to use the app. They are needed only to build it.
 
@@ -74,7 +74,7 @@ You do not need the .NET SDK or Inno Setup to use the app. They are needed only 
 3. Open Settings to choose default positioning, a cycling schedule and startup preferences.
 4. Use the cycling controls in the window or tray menu. **Start** begins a new sequence from the beginning, **Restart** resumes the sequence from its previous position with a fresh countdown, and **Stop** stops scheduled cycling.
 
-Applying a wallpaper manually resets an active interval without changing whether cycling is running. The status bar shows the remaining time. An interval that expires while the app is closed is due when the library finishes loading on the next launch. The once-per-day logon option controls logon changes; interval and daily-time schedules can also operate independently.
+Applying a wallpaper manually resets an active interval without changing whether cycling is running. The status bar and tray icon tooltip show the remaining time. An interval that expires while the app is closed is due when the library finishes loading on the next launch. The once-per-day logon option controls logon changes; interval and daily-time schedules can also operate independently.
 
 ## Settings and backups
 
